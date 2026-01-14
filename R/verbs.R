@@ -120,10 +120,10 @@ group_vars.chunkwise <- function(x){
 
 
 #' @export
-group_by.chunkwise <- function(.data, ..., add=FALSE){
+group_by.chunkwise <- function(.data, ..., .add=FALSE){
   .data$.warn <- TRUE
   dots <- enexprs(...)
-  dots$add <- add
+  dots$.add <- .add
   cmd <- quo(group_by(.data, !!!dots))
   record(.data, cmd)
 }
